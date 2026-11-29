@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NFC.IFRU</string>
+    <string name="notification_channel_name">Floating assistant</string>
+    <string name="notification_title">NFC.IFRU is active</string>
+    <string name="notification_text">Tap the floating bubble to open the assistant.</string>
+</resources>
