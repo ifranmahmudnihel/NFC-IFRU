@@ -83,6 +83,7 @@ class FloatingBubbleService : Service() {
 
         val view = ComposeView(this).apply {
             attachOwners(this)
+            background = null
             setContent {
                 NfcIfruTheme {
                     Box(
@@ -159,6 +160,7 @@ class FloatingBubbleService : Service() {
 
         val view = ComposeView(this).apply {
             attachOwners(this)
+            background = null
             isFocusable = true
             setContent {
                 NfcIfruRoot(

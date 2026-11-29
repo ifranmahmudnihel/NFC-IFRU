@@ -2,6 +2,7 @@ package com.nfc.ifru
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -28,7 +29,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -36,7 +39,11 @@ import kotlinx.coroutines.launch
 @Composable
 fun NfcIfruRoot(onClose: () -> Unit, onMinimize: () -> Unit) {
     NfcIfruTheme {
-        Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Surface(
+            modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(16.dp)),
+            color = Color(0xCC080C14),
+            shape = RoundedCornerShape(16.dp),
+        ) {
             Box(modifier = Modifier.fillMaxSize()) {
                 when (AppState.screen) {
                     Screen.MAIN -> MainContent(onClose, onMinimize)
@@ -103,18 +110,20 @@ private fun MainContent(onClose: () -> Unit, onMinimize: () -> Unit) {
         }
 
         if (AppState.useCustomChat) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                listOf(ChatMode.FUNNY, ChatMode.NORMAL, ChatMode.CASUAL, ChatMode.ANGRY, ChatMode.MENTALIST)
-                    .forEach { mode ->
-                        FilterChip(
-                            selected = AppState.emojiMode == mode,
-                            onClick = { AppState.emojiMode = mode },
-                            label = { Text("${mode.emoji} ${mode.label}") },
-                        )
-                    }
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    "Reply style",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.secondary,
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    listOf(ChatMode.FUNNY, ChatMode.NORMAL, ChatMode.CASUAL)
+                        .forEach { ModeChip(it) }
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    listOf(ChatMode.ANGRY, ChatMode.MENTALIST)
+                        .forEach { ModeChip(it) }
+                }
             }
         }
 
@@ -178,4 +187,13 @@ private fun MainContent(onClose: () -> Unit, onMinimize: () -> Unit) {
             TextButton(onClick = { AppState.screen = Screen.DEBUG_LOG }) { Text("Debug Log") }
         }
     }
+}
+
+@Composable
+private fun ModeChip(mode: ChatMode) {
+    FilterChip(
+        selected = AppState.emojiMode == mode,
+        onClick = { AppState.emojiMode = mode },
+        label = { Text("${mode.emoji} ${mode.label}") },
+    )
 }
