@@ -92,7 +92,7 @@ private fun MainContent(onClose: () -> Unit, onMinimize: () -> Unit) {
                     Icon(Icons.Default.Settings, contentDescription = "Settings")
                 }
                 TextButton(onClick = onMinimize) { Text("Minimize") }
-                TextButton(onClick = onClose) { Text("Close") }
+                TextButton(onClick = onClose) { Text("Close window") }
             }
         }
 

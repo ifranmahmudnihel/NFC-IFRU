@@ -11,6 +11,7 @@ object AppConfig {
     const val TIMEOUT_SECONDS = 30L
     const val MAX_LOG_ENTRIES = 200
     const val TEST_MAX_TOKENS = 16
+    const val REPLY_MAX_TOKENS = 220
 
     // Groq official docs: https://console.groq.com/docs/openai (base URL)
     // and https://console.groq.com/docs/models (model IDs).

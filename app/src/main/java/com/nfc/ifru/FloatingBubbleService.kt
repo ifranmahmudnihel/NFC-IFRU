@@ -164,7 +164,7 @@ class FloatingBubbleService : Service() {
             isFocusable = true
             setContent {
                 NfcIfruRoot(
-                    onClose = { stopSelf() },
+                    onClose = { hideWindow() },
                     onMinimize = { hideWindow() },
                 )
             }

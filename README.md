@@ -56,9 +56,13 @@ They are passed into `BuildConfig` by `.github/workflows/build.yml`.
 ## Using the app
 
 - Tap the blue **N** bubble to open the floating window; drag it anywhere.
-- **Minimize** hides the window and leaves the bubble; **Close** stops the service.
+- **Minimize** and **Close window** hide the window but keep the bubble and service running,
+  so the pop-up stays on screen. The foreground service is sticky and is recreated after
+  Android restarts it.
 - Choose **Search** or **Custom Chat**. Custom Chat adds five emoji modes:
   Funny 😂, Normal 🙂, Casual 😎, Angry 😡, Mentalist 🧠.
+- Banglish input such as "kemon acho" is understood, and replies come back in natural
+  Banglish; English input gets English replies. Replies are kept short (1–3 sentences).
 - **Paste** inserts copied text into the input. **Copy output** copies the full reply.
 - The gear icon opens **Settings**: enable/disable profiles, set Primary and Backup,
   add/edit/delete profiles, paste keys (masked with a show/hide toggle), and run a

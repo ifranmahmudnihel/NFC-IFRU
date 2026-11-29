@@ -100,7 +100,14 @@ class ChatRepository(
                 keyTail = "****",
             )
         }
-        return api.call(profile, key, systemPrompt, userText, role)
+        return api.call(
+            profile = profile,
+            key = key,
+            systemPrompt = systemPrompt,
+            userText = userText,
+            role = role,
+            maxTokens = AppConfig.REPLY_MAX_TOKENS,
+        )
     }
 
     private suspend fun saveHistory(mode: String, input: String, output: String) {
