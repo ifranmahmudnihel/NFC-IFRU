@@ -27,7 +27,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun HistoryScreen(onBack: () -> Unit) {
     val context = LocalContext.current
-    val dao = remember { AppGraph.history.get(context).dao() }
+    val dao = remember { HistoryDatabase.get(context).dao() }
     val items by dao.all().collectAsState(initial = emptyList())
     val scope = rememberCoroutineScope()
     var confirmClear by remember { mutableStateOf(false) }

@@ -22,28 +22,6 @@ class ProviderRepository(context: Context) {
 
     private val json = Json { ignoreUnknownKeys = true }
 
-    init {
-        if (!prefs.contains(KEY_PROFILES)) {
-            val defaults = listOf(
-                ProviderProfile(
-                    id = ID_GROQ,
-                    displayName = "Groq",
-                    baseUrl = AppConfig.GROQ_BASE_URL,
-                    modelName = AppConfig.GROQ_MODEL,
-                ),
-                ProviderProfile(
-                    id = ID_GEMINI,
-                    displayName = "Google Gemini",
-                    baseUrl = AppConfig.GEMINI_BASE_URL,
-                    modelName = AppConfig.GEMINI_MODEL,
-                ),
-            )
-            saveProfiles(defaults)
-            primaryId = ID_GROQ
-            backupId = ID_GEMINI
-        }
-    }
-
     fun allProfiles(): List<ProviderProfile> {
         val raw = prefs.getString(KEY_PROFILES, null) ?: return emptyList()
         return try {
@@ -88,6 +66,28 @@ class ProviderRepository(context: Context) {
             if (value == null) prefs.edit().remove(KEY_BACKUP).apply()
             else prefs.edit().putString(KEY_BACKUP, value).apply()
         }
+
+    init {
+        if (!prefs.contains(KEY_PROFILES)) {
+            val defaults = listOf(
+                ProviderProfile(
+                    id = ID_GROQ,
+                    displayName = "Groq",
+                    baseUrl = AppConfig.GROQ_BASE_URL,
+                    modelName = AppConfig.GROQ_MODEL,
+                ),
+                ProviderProfile(
+                    id = ID_GEMINI,
+                    displayName = "Google Gemini",
+                    baseUrl = AppConfig.GEMINI_BASE_URL,
+                    modelName = AppConfig.GEMINI_MODEL,
+                ),
+            )
+            saveProfiles(defaults)
+            primaryId = ID_GROQ
+            backupId = ID_GEMINI
+        }
+    }
 
     var historyEnabled: Boolean
         get() = prefs.getBoolean(KEY_HISTORY, true)

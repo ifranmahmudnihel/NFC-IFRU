@@ -106,7 +106,7 @@ class ChatRepository(
     private suspend fun saveHistory(mode: String, input: String, output: String) {
         if (!providers.historyEnabled) return
         try {
-            AppGraph.history.get(context).dao().insert(
+            HistoryDatabase.get(context).dao().insert(
                 HistoryEntity(mode = mode, input = input, output = output),
             )
         } catch (e: Exception) {
