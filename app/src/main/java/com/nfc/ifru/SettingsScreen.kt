@@ -10,7 +10,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.FilterChip
@@ -179,47 +178,52 @@ private fun ProfileEditor(
     var key by remember { mutableStateOf(initial.apiKey) }
     var showKey by remember { mutableStateOf(false) }
 
-    AlertDialog(
-        onDismissRequest = onCancel,
-        title = { Text(if (initial.displayName == "Custom provider") "Add profile" else "Edit profile") },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Name") })
-                OutlinedTextField(value = baseUrl, onValueChange = { baseUrl = it }, label = { Text("Base URL") })
-                OutlinedTextField(value = model, onValueChange = { model = it }, label = { Text("Model name") })
-                OutlinedTextField(
-                    value = key,
-                    onValueChange = { key = it },
-                    label = { Text("API key") },
-                    singleLine = true,
-                    visualTransformation = if (showKey) VisualTransformation.None else PasswordVisualTransformation(),
-                    trailingIcon = {
-                        IconButton(onClick = { showKey = !showKey }) {
-                            Icon(
-                                if (showKey) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                                contentDescription = "Show or hide API key",
-                            )
-                        }
-                    },
-                )
-                TextButton(onClick = { key = AppState.clipboardText() }) { Text("Paste key from clipboard") }
-            }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = {
-                    onSave(
-                        initial.copy(
-                            displayName = name.trim(),
-                            baseUrl = baseUrl.trim(),
-                            modelName = model.trim(),
-                            apiKey = key.trim(),
-                        ),
-                    )
+    // Rendered inline instead of AlertDialog: a Service overlay has no Activity
+    // window token, so Compose Dialog would crash on this floating window.
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                if (initial.displayName == "Custom provider") "Add profile" else "Edit profile",
+                style = MaterialTheme.typography.titleMedium,
+            )
+            OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Name") })
+            OutlinedTextField(value = baseUrl, onValueChange = { baseUrl = it }, label = { Text("Base URL") })
+            OutlinedTextField(value = model, onValueChange = { model = it }, label = { Text("Model name") })
+            OutlinedTextField(
+                value = key,
+                onValueChange = { key = it },
+                label = { Text("API key") },
+                singleLine = true,
+                visualTransformation = if (showKey) VisualTransformation.None else PasswordVisualTransformation(),
+                trailingIcon = {
+                    IconButton(onClick = { showKey = !showKey }) {
+                        Icon(
+                            if (showKey) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                            contentDescription = "Show or hide API key",
+                        )
+                    }
                 },
-                enabled = name.isNotBlank() && baseUrl.isNotBlank() && model.isNotBlank(),
-            ) { Text("Save") }
-        },
-        dismissButton = { TextButton(onClick = onCancel) { Text("Cancel") } },
-    )
+            )
+            TextButton(onClick = { key = AppState.clipboardText() }) { Text("Paste key from clipboard") }
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                TextButton(onClick = onCancel) { Text("Cancel") }
+                Button(
+                    onClick = {
+                        onSave(
+                            initial.copy(
+                                displayName = name.trim(),
+                                baseUrl = baseUrl.trim(),
+                                modelName = model.trim(),
+                                apiKey = key.trim(),
+                            ),
+                        )
+                    },
+                    enabled = name.isNotBlank() && baseUrl.isNotBlank() && model.isNotBlank(),
+                ) { Text("Save") }
+            }
+        }
+    }
 }
